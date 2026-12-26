@@ -1,46 +1,99 @@
-# Jarvis Companion — how to get the app on your phone
+# Jarvis Companion — build and install it using only your Android phone
 
-This folder is the complete source code of **Jarvis Companion** (an Expo / React Native app,
-package id `com.tejasv.jarviscompanion`). It was not built into an installable file here: an Android or
-iOS app has to be built and signed by a build service, and that build is yours, under your
-own free account.
+No computer needed. You will use a free **GitHub** account: GitHub's servers build the APK for
+you (the project includes a ready-made build workflow), and you download the finished APK
+straight to your phone.
 
-You need a computer (Windows, macOS or Linux) with **Node.js 20 or newer**
-(https://nodejs.org) for the steps below. No Android Studio, Java or Mac is needed.
+**What you need:** an Android phone, a browser (Chrome), an internet connection, and about
+15 minutes of tapping. The build itself takes roughly 5–10 minutes on GitHub's servers.
 
-## Android: get an installable APK (free)
+**What you get:** `jarvis-companion.apk` — install it and the app is on your phone. It is
+signed with a test key, which is fine for installing on your own phone. (Publishing to Google
+Play later needs a proper key and a 25 USD developer account — not needed for this.)
 
-1. Create a free account at https://expo.dev/signup.
-2. Unzip this folder, open a terminal inside it, and run:
+---
 
-   ```bash
-   npm install
-   npm install -g eas-cli
-   eas login
-   eas init
-   eas build --platform android --profile preview
-   ```
+## Step 1 — Make a free GitHub account (skip if you have one)
 
-   - `eas init` links the project to your account the first time; answer **Yes**.
-   - When asked to generate a new Android keystore, answer **Yes**. Expo stores it for you,
-     so every later build is signed with the same key and installs as an update.
-3. The build runs in Expo's cloud. Free accounts wait in a low-priority queue, which at
-   busy times can take over an hour.
-   When it finishes, the terminal and the page on expo.dev show a link and a QR code.
-   Open it on your Android phone, download the `.apk` and install it (allow "install
-   unknown apps" for your browser when Android asks).
+1. Open **https://github.com/signup** in Chrome.
+2. Enter your email, tap **Continue**, make a password, pick a username, tap **Continue**.
+3. Solve the puzzle, then enter the code GitHub emails you.
+4. On the "Welcome to GitHub" screen, just tap **Continue** / skip the personalisation questions.
 
-The free plan includes a limited number of builds per month (about 15 Android builds,
-see https://expo.dev/pricing).
+## Step 2 — Create a repository
 
-## iPhone and the app stores (optional)
+1. Go to **https://github.com/new** (or tap **+** at the top right → **New repository**).
+2. **Repository name:** type `jarvis-companion`.
+3. Choose **Public** (free build minutes work on public repos; private also works on the free
+   plan, but public is simplest).
+4. Leave everything else as it is and tap the green **Create repository** button at the bottom.
 
-- **iPhone** needs an Apple Developer Program membership (99 USD/year). Then run
-  `eas build --platform ios --profile production` and `eas submit --platform ios`, and
-  install it through TestFlight. Details: https://docs.expo.dev/submit/ios/
-- **Google Play** needs a developer account (one-time 25 USD). Then run
-  `eas build --platform android --profile production` and `eas submit --platform android`.
-  Details: https://docs.expo.dev/submit/android/
+## Step 3 — Upload the project
+
+You have `jarviscompanion-source.zip` (the file attached to this chat). Upload it as-is — the
+build workflow unpacks it for you.
+
+1. On your new repository page, tap **uploading an existing file** (the blue link in the
+   "Quick setup" box). If you don't see it, tap **Add file** → **Upload files**.
+2. Tap **choose your files**.
+3. In the Android file picker, find **Downloads** and tap `jarviscompanion-source.zip`.
+4. Wait until the file name appears in the list (a few seconds).
+5. Scroll down, leave the message as it is, and tap the green **Commit changes** button.
+
+> The zip contains the whole project, including the build workflow in
+> `.github/workflows/build-apk.yml`. You do not need to unzip anything on the phone.
+
+## Step 4 — Start the build
+
+1. On the repository page, tap the **Actions** tab (you may need to tap the **⋯** / menu if
+   the tab is hidden on a narrow screen).
+2. Under **Workflows** on the left, tap **Build Android APK**.
+3. Tap the **Run workflow** button on the right, then tap the green **Run workflow** button
+   in the small box that appears.
+4. Wait a few seconds — a new run called **Build Android APK** appears in the list. Tap it.
+5. Tap the **build** job to watch the steps. It takes about 5–10 minutes. When the circle
+   turns green with a tick, the APK is ready.
+
+If it turns red, tap the failed step to see the message and send me a screenshot — I'll fix
+the workflow.
+
+## Step 5 — Download the APK to your phone
+
+1. On the finished run page, scroll down to **Artifacts**.
+2. Tap **jarvis-companion-apk**. Chrome downloads a file called
+   `jarvis-companion-apk.zip` (GitHub always zips artifacts).
+3. Open your phone's **Files** app → **Downloads**.
+4. Tap `jarvis-companion-apk.zip` → **Extract** (or use a free unzip app like **ZArchiver**
+   if your phone's Files app can't extract).
+5. Inside the extracted folder you'll find **`app-release.apk`** (or a name ending in
+   `.apk`). Tap it.
+
+## Step 6 — Install it
+
+1. Android will say "For your security, your phone is not allowed to install unknown apps
+   from this source." Tap **Settings**.
+2. Turn on **Allow from this source** (the switch next to Chrome / Files).
+3. Go back and tap the APK again → **Install**.
+4. If Play Protect says "Unsafe app blocked", tap **More details** → **Install anyway**
+   (this is only because the app is signed with a test key, not because anything is wrong).
+5. Tap **Open**. Jarvis Companion is on your home screen.
+
+---
+
+## Updating the app later (still no computer)
+
+1. On github.com, open your `jarvis-companion` repository.
+2. To change a file: tap the file → tap the pencil icon → edit → **Commit changes**.
+   To replace the whole project: **Add file** → **Upload files** → upload the new zip →
+   **Commit changes**.
+3. Go to **Actions** → **Build Android APK** → **Run workflow**.
+4. Download the new artifact and install it over the old app (same test key, so it updates
+   in place).
+
+## If you'd rather use Expo's own build service
+
+The project also has `eas.json` for Expo's cloud builds, but that route needs the `eas`
+command line, which needs a computer. The GitHub route above is the phone-only one.
 
 ## How the app works (and what you set up yourself)
 
@@ -58,22 +111,8 @@ see https://expo.dev/pricing).
 - **Voice / screen reading** — not included. The app cannot listen in the background or see
   your game screen; it is a tap-to-ask companion.
 
-## Try it before building (optional, fastest)
-
-1. Install **Expo Go** from the Play Store on your Android phone.
-2. In the project folder run `npm install`, then `npx expo start`.
-3. Scan the QR code with Expo Go. The app opens on your phone without any build.
-
-## Settings you may need to fill in
-
-- `.env.example` → copy to `.env` and fill in `EXPO_PUBLIC_API_URL` if the app talks to a
-  server. Values in `.env` are bundled into the app and readable by anyone who has it:
-  never put passwords or secret keys there.
-- `app.json` → `name` (shown under the icon), `version`, and the icon files in
-  `assets/images/`.
-
 ## What was and was not checked
 
 Checked before delivery: the code type-checks and the Android JavaScript bundle compiles.
-Not checked: running on a real device. Test the installed app before sharing it, and report
-anything that misbehaves together with a screenshot.
+Not checked: the GitHub build workflow has not been run on GitHub yet, and the app has not
+been run on a real phone. If the build fails, send me the red step's message and I'll fix it.
